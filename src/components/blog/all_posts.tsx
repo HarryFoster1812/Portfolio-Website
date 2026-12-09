@@ -7,6 +7,11 @@ import {
   SPAN_MAP,
   SpanKey,
 } from "@/lib/blog-grid-utils";
+import { useTheme } from "@/providers/ThemeContext";
+
+const SURFACE_BORDER = "color-mix(in srgb, var(--card) 60%, var(--muted-text))";
+const SURFACE_HOVER =
+  "hover:bg-[color-mix(in_srgb,var(--card)_85%,var(--foreground))]";
 
 type AvailableFilter = { name: string; slug: string };
 
@@ -23,6 +28,7 @@ type StringSetter = React.Dispatch<React.SetStateAction<string>>;
 type StringOrNullSetter = React.Dispatch<React.SetStateAction<string | null>>;
 
 export default function AllPostsSection() {
+  const { colors } = useTheme();
   const [postsData, setPostsData] = useState<AllPostsResponse>({
     posts: [],
     totalPages: 1,
@@ -129,12 +135,22 @@ export default function AllPostsSection() {
 
   return (
     <section className="mt-12">
-      <h2 className="text-4xl font-extrabold text-zinc-100 mb-8 border-b border-teal-500 pb-2">
+      <h2
+        className="text-4xl font-extrabold mb-8 border-b pb-2"
+        style={{ color: colors.foreground, borderColor: colors.primary }}
+      >
         The Archive
       </h2>
 
       {/* --- 1. Filter and Search Bar Container (Sticky) --- */}
-      <div className="sticky top-0 bg-zinc-900/90 backdrop-blur-md z-10 py-4 mb-4 border-b border-zinc-800">
+      <div
+        className="sticky top-0 backdrop-blur-md z-10 py-4 mb-4 border-b"
+        style={{
+          backgroundColor:
+            "color-mix(in srgb, var(--background) 90%, transparent)",
+          borderColor: SURFACE_BORDER,
+        }}
+      >
         <div className="flex flex-col md:flex-row gap-4">
           {/* Primary Search Input */}
           <input
@@ -142,13 +158,18 @@ export default function AllPostsSection() {
             placeholder="Search titles and descriptions..."
             value={searchQuery}
             onChange={handleSearchChange}
-            className="flex-grow p-3 bg-zinc-800 border border-zinc-700 rounded-lg text-zinc-100 placeholder-zinc-400 focus:ring-teal-500 focus:border-teal-500"
+            className="flex-grow p-3 border rounded-lg placeholder-muted focus:ring-[var(--primary)] focus:border-[var(--primary)]"
+            style={{
+              backgroundColor: colors.card,
+              color: colors.foreground,
+              borderColor: SURFACE_BORDER,
+            }}
           />
 
           {/* Filter Toggle Button */}
           <button
             onClick={() => setIsFilterOpen(!isFilterOpen)}
-            className="flex-shrink-0 px-4 py-2 bg-teal-600 text-white rounded-lg font-semibold hover:bg-teal-500 transition shadow-md flex items-center justify-center gap-2"
+            className="flex-shrink-0 px-4 py-2 bg-primary-600 text-background rounded-lg font-semibold hover:bg-primary-500 transition shadow-md flex items-center justify-center gap-2"
           >
             {isFilterOpen ? "Close Filters" : "More Filters"}
             {/* Filter Icon SVG */}
@@ -172,12 +193,16 @@ export default function AllPostsSection() {
       <div
         className={`transition-all duration-300 ease-in-out overflow-hidden ${isFilterOpen ? "max-h-96 opacity-100 mb-8" : "max-h-0 opacity-0"}`}
       >
-        <div className="bg-zinc-800 border border-zinc-700 p-6 rounded-xl grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div
+          className="border p-6 rounded-xl grid grid-cols-1 md:grid-cols-3 gap-6"
+          style={{ backgroundColor: colors.card, borderColor: SURFACE_BORDER }}
+        >
           {/* Filter A: Tag Dropdown */}
           <div>
             <label
               htmlFor="tag-filter"
-              className="block text-sm font-medium text-zinc-300 mb-2"
+              className="block text-sm font-medium mb-2"
+              style={{ color: colors.foreground }}
             >
               Filter by Tag
             </label>
@@ -185,7 +210,12 @@ export default function AllPostsSection() {
               id="tag-filter"
               value={activeTag || ""}
               onChange={(e) => handleFilterClick("tag", e.target.value)}
-              className="w-full p-3 bg-zinc-900 border border-zinc-600 rounded-lg text-zinc-100 focus:ring-teal-500 focus:border-teal-500 appearance-none"
+              className="w-full p-3 border rounded-lg appearance-none focus:ring-[var(--primary)] focus:border-[var(--primary)]"
+              style={{
+                backgroundColor: colors.background,
+                color: colors.foreground,
+                borderColor: SURFACE_BORDER,
+              }}
             >
               <option value="">-- All Tags --</option>
               {postsData.availableTags?.map((tag) => (
@@ -200,7 +230,8 @@ export default function AllPostsSection() {
           <div>
             <label
               htmlFor="series-filter"
-              className="block text-sm font-medium text-zinc-300 mb-2"
+              className="block text-sm font-medium mb-2"
+              style={{ color: colors.foreground }}
             >
               Filter by Series
             </label>
@@ -208,7 +239,12 @@ export default function AllPostsSection() {
               id="series-filter"
               value={seriesSlug}
               onChange={(e) => handleFilterClick("series", e.target.value)}
-              className="w-full p-3 bg-zinc-900 border border-zinc-600 rounded-lg text-zinc-100 focus:ring-teal-500 focus:border-teal-500 appearance-none"
+              className="w-full p-3 border rounded-lg appearance-none focus:ring-[var(--primary)] focus:border-[var(--primary)]"
+              style={{
+                backgroundColor: colors.background,
+                color: colors.foreground,
+                borderColor: SURFACE_BORDER,
+              }}
             >
               <option value="">-- All Series --</option>
               {postsData.availableSeries?.map((series) => (
@@ -223,7 +259,8 @@ export default function AllPostsSection() {
           <div>
             <label
               htmlFor="project-filter"
-              className="block text-sm font-medium text-zinc-300 mb-2"
+              className="block text-sm font-medium mb-2"
+              style={{ color: colors.foreground }}
             >
               Filter by Project
             </label>
@@ -231,7 +268,12 @@ export default function AllPostsSection() {
               id="project-filter"
               value={projectSlug}
               onChange={(e) => handleFilterClick("project", e.target.value)}
-              className="w-full p-3 bg-zinc-900 border border-zinc-600 rounded-lg text-zinc-100 focus:ring-teal-500 focus:border-teal-500 appearance-none"
+              className="w-full p-3 border rounded-lg appearance-none focus:ring-[var(--primary)] focus:border-[var(--primary)]"
+              style={{
+                backgroundColor: colors.background,
+                color: colors.foreground,
+                borderColor: SURFACE_BORDER,
+              }}
             >
               <option value="">-- All Projects --</option>
               {postsData.availableProjectSlugs?.map((project) => (
@@ -249,7 +291,7 @@ export default function AllPostsSection() {
           <div className="md:col-span-3">
             <button
               onClick={resetAllFilters}
-              className="mt-4 w-full py-2 text-sm font-semibold text-red-400 bg-zinc-700 rounded-lg hover:bg-zinc-600 transition"
+              className={`mt-4 w-full py-2 text-sm font-semibold text-red-400 bg-card rounded-lg ${SURFACE_HOVER} transition`}
             >
               Clear All Filters
             </button>
@@ -260,12 +302,12 @@ export default function AllPostsSection() {
       {/* --- 3. Posts Grid --- */}
       {loading ? (
         // ... (Loading state)
-        <div className="text-center text-zinc-400 py-20">
+        <div className="text-center py-20" style={{ color: colors.mutedText }}>
           <p className="animate-pulse">Fetching articles...</p>
         </div>
       ) : postsData.posts.length === 0 ? (
         // ... (No results state)
-        <div className="text-center text-zinc-400 py-20">
+        <div className="text-center py-20" style={{ color: colors.mutedText }}>
           No articles found matching your current filters. Try clearing your
           search or tags.
         </div>
@@ -289,11 +331,11 @@ export default function AllPostsSection() {
           <button
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={page === 1 || loading}
-            className="px-4 py-2 bg-zinc-800 text-teal-400 rounded-lg disabled:opacity-50 hover:bg-zinc-700 transition"
+            className={`px-4 py-2 bg-card text-primary-400 rounded-lg disabled:opacity-50 ${SURFACE_HOVER} transition`}
           >
             Previous
           </button>
-          <span className="text-zinc-400">
+          <span style={{ color: colors.mutedText }}>
             Page <i>{postsData.currentPage}</i> of <i>{postsData.totalPages}</i>
           </span>
           <button
@@ -301,7 +343,7 @@ export default function AllPostsSection() {
               setPage((p) => Math.min(postsData.totalPages, p + 1))
             }
             disabled={page === postsData.totalPages || loading}
-            className="px-4 py-2 bg-zinc-800 text-teal-400 rounded-lg disabled:opacity-50 hover:bg-zinc-700 transition"
+            className={`px-4 py-2 bg-card text-primary-400 rounded-lg disabled:opacity-50 ${SURFACE_HOVER} transition`}
           >
             Next
           </button>

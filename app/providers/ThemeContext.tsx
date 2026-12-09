@@ -23,11 +23,11 @@ interface ThemeContextType {
 export const themePresets: Record<string, ThemeColors> = {
   Default: {
     background: "#000000",
-    primary: "06b6d4",
+    primary: "#06b6d4",
     secondary: "#6366f1",
-    foreground: "#111827",
+    foreground: "#f9fafb",
     mutedText: "#D6D3D1",
-    card: "#f9fafb",
+    card: "#18181b",
   },
 
   Ocean: {

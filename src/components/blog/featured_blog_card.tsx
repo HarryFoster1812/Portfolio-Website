@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useTheme } from "@/providers/ThemeContext";
 import { BlogPostMeta } from "@/lib/blog";
 
 interface FeaturedBlogCardProps {
@@ -6,13 +7,24 @@ interface FeaturedBlogCardProps {
 }
 
 export default function FeaturedBlogCard({ item }: FeaturedBlogCardProps) {
+  const { colors } = useTheme();
   const postHref = `/blog/${item.filename}`;
 
   return (
-    <article className="relative w-full rounded-3xl border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-950 shadow-lg transition hover:shadow-xl">
+    <article
+      className="relative w-full rounded-3xl border bg-gradient-to-br shadow-lg transition hover:shadow-xl"
+      style={{
+        borderColor: "color-mix(in srgb, var(--card) 60%, var(--muted-text))",
+        backgroundImage:
+          "linear-gradient(to bottom right, var(--card), var(--card), color-mix(in srgb, var(--card) 80%, var(--background)))",
+      }}
+    >
       <div className="p-8 md:p-12 flex flex-col gap-6 max-w-5xl">
         {/* --- Meta row --- */}
-        <div className="flex flex-wrap items-center gap-4 text-sm text-zinc-400">
+        <div
+          className="flex flex-wrap items-center gap-4 text-sm"
+          style={{ color: colors.mutedText }}
+        >
           {item.series && (
             <span className="flex items-center gap-1" title={item.series.name}>
               📚 Part {item.series.part}
@@ -23,7 +35,7 @@ export default function FeaturedBlogCard({ item }: FeaturedBlogCardProps) {
           {item.project && (
             <Link
               href={`/projects/${item.project.slug}`}
-              className="hover:text-teal-400 transition"
+              className="hover:text-primary-500 transition"
             >
               🔗 {item.project.name}
             </Link>
@@ -54,10 +66,13 @@ export default function FeaturedBlogCard({ item }: FeaturedBlogCardProps) {
 
         {/* --- Title + description --- */}
         <Link href={postHref} className="block group">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-zinc-100 leading-tight mb-3 group-hover:text-teal-400 transition-colors">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-[var(--foreground)] leading-tight mb-3 group-hover:text-primary-500 transition-colors">
             {item.title}
           </h2>
-          <p className="text-lg text-zinc-400 leading-relaxed line-clamp-3">
+          <p
+            className="text-lg leading-relaxed line-clamp-3"
+            style={{ color: colors.mutedText }}
+          >
             {item.description}
           </p>
         </Link>
@@ -68,7 +83,12 @@ export default function FeaturedBlogCard({ item }: FeaturedBlogCardProps) {
             {item.tags.slice(0, 4).map((tag) => (
               <span
                 key={tag}
-                className="text-xs font-semibold text-teal-400 border border-zinc-700 px-3 py-1 rounded-full"
+                className="text-xs font-semibold px-3 py-1 rounded-full"
+                style={{
+                  color: colors.primary,
+                  borderColor:
+                    "color-mix(in srgb, var(--card) 60%, var(--muted-text))",
+                }}
               >
                 #{tag}
               </span>
@@ -80,7 +100,7 @@ export default function FeaturedBlogCard({ item }: FeaturedBlogCardProps) {
         <div className="pt-4">
           <Link
             href={postHref}
-            className="inline-flex items-center gap-2 text-base font-semibold text-teal-400 hover:text-teal-300 transition"
+            className="inline-flex items-center gap-2 text-base font-semibold text-primary-500 hover:text-primary-400 transition"
           >
             Read featured article
             <svg

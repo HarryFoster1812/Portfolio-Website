@@ -50,13 +50,13 @@ export default function VerifyContent() {
         <h1 className="text-2xl font-bold mb-4">Email Verification</h1>
 
         {status === "idle" && (
-          <p className="text-gray-600">Waiting to verify...</p>
+          <p className="text-muted">Waiting to verify...</p>
         )}
 
         {status === "loading" && (
-          <div className="flex flex-col items-center text-blue-600 font-medium">
+          <div className="flex flex-col items-center text-primary font-medium">
             <svg
-              className="animate-spin h-6 w-6 mb-2 text-blue-600"
+              className="animate-spin h-6 w-6 mb-2 text-primary"
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"

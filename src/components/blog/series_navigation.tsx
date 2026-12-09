@@ -3,6 +3,7 @@
 import { memo, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { BlogPostMeta } from "@/lib/blog";
+import { useTheme } from "@/providers/ThemeContext";
 
 interface SeriesNavigationProps {
   meta: BlogPostMeta;
@@ -21,22 +22,33 @@ interface SeriesMetaData {
 const truncate = (text: string, max = 40) =>
   text.length > max ? text.slice(0, max) + "…" : text;
 
-const SkeletonNav = ({ align = "left" }: { align?: "left" | "right" }) => (
-  <div className={`p-5 ${align === "right" ? "text-right" : ""}`}>
-    <div
-      className={`mb-2 h-2 w-20 animate-pulse rounded bg-neutral-800 ${
-        align === "right" ? "ml-auto" : ""
-      }`}
-    />
-    <div
-      className={`h-4 w-3/4 animate-pulse rounded bg-neutral-700 ${
-        align === "right" ? "ml-auto" : ""
-      }`}
-    />
-  </div>
-);
+const SURFACE_BORDER =
+  "border-[color:color-mix(in_srgb,var(--card)_60%,var(--muted-text))]";
+const SURFACE_HOVER =
+  "hover:bg-[color-mix(in_srgb,var(--card)_85%,var(--foreground))]";
+
+const SkeletonNav = ({ align = "left" }: { align?: "left" | "right" }) => {
+  const { colors } = useTheme();
+  return (
+    <div className={`p-5 ${align === "right" ? "text-right" : ""}`}>
+      <div
+        className={`mb-2 h-2 w-20 animate-pulse rounded ${
+          align === "right" ? "ml-auto" : ""
+        }`}
+        style={{ backgroundColor: colors.card }}
+      />
+      <div
+        className={`h-4 w-3/4 animate-pulse rounded ${
+          align === "right" ? "ml-auto" : ""
+        }`}
+        style={{ backgroundColor: colors.card }}
+      />
+    </div>
+  );
+};
 
 const SeriesNavigation = ({ meta }: SeriesNavigationProps) => {
+  const { colors } = useTheme();
   const [seriesList, setSeriesList] = useState<SeriesMetaData[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
@@ -82,28 +94,48 @@ const SeriesNavigation = ({ meta }: SeriesNavigationProps) => {
   }, [seriesList, currentPart]);
 
   return (
-    <div className="mt-16 border-t border-neutral-800 pt-10">
-      <div className="mb-8 flex items-end justify-between border-b border-neutral-800 pb-4">
+    <div className={`mt-16 border-t pt-10 ${SURFACE_BORDER}`}>
+      <div
+        className={`mb-8 flex items-end justify-between border-b pb-4 ${SURFACE_BORDER}`}
+      >
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-teal-500 shadow-[0_0_8px_rgba(20,184,166,0.6)]" />
-            <span className="text-[11px] font-black uppercase tracking-[0.2em] text-teal-500">
+            <span
+              className="h-2 w-2 rounded-full shadow-[0_0_8px_rgba(20,184,166,0.6)]"
+              style={{ backgroundColor: colors.primary }}
+            />
+            <span
+              className="text-[11px] font-black uppercase tracking-[0.2em]"
+              style={{ color: colors.primary }}
+            >
               Series Collection
             </span>
           </div>
-          <h3 className="text-2xl font-bold tracking-tight text-white">
+          <h3
+            className="text-2xl font-bold tracking-tight"
+            style={{ color: colors.foreground }}
+          >
             {meta.series!.name}
           </h3>
         </div>
 
         <div className="hidden text-right sm:block">
-          <span className="text-xs font-bold uppercase tracking-widest text-neutral-500 tabular-nums">
+          <span
+            className="text-xs font-bold uppercase tracking-widest tabular-nums"
+            style={{ color: colors.mutedText }}
+          >
             Progress{" "}
             {loading ? (
-              <span className="ml-2 inline-block h-3 w-12 animate-pulse rounded bg-neutral-700" />
+              <span
+                className="ml-2 inline-block h-3 w-12 animate-pulse rounded"
+                style={{ backgroundColor: colors.card }}
+              />
             ) : (
               <>
-                <span className="ml-2 text-white">{currentPart}</span> / {total}
+                <span className="ml-2" style={{ color: colors.foreground }}>
+                  {currentPart}
+                </span>{" "}
+                / {total}
               </>
             )}
           </span>
@@ -111,17 +143,20 @@ const SeriesNavigation = ({ meta }: SeriesNavigationProps) => {
       </div>
 
       {/*Prev / Next*/}
-      <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-neutral-800 bg-neutral-800">
+      <div
+        className={`grid grid-cols-1 gap-px overflow-hidden rounded-lg border ${SURFACE_BORDER}`}
+        style={{ backgroundColor: colors.card }}
+      >
         {/* Previous */}
-        <div className="bg-neutral-950">
+        <div style={{ backgroundColor: colors.background }}>
           {loading ? (
             <SkeletonNav />
           ) : prev ? (
             <Link
               href={`/blog/${prev.filename}`}
-              className="group block p-5 transition-colors hover:bg-neutral-900"
+              className={`group block p-5 transition-colors ${SURFACE_HOVER}`}
             >
-              <span className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500 transition-colors group-hover:text-teal-400">
+              <span className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-[var(--muted-text)] transition-colors group-hover:text-[var(--primary)]">
                 <svg
                   className="h-3 w-3"
                   fill="none"
@@ -137,16 +172,22 @@ const SeriesNavigation = ({ meta }: SeriesNavigationProps) => {
                 </svg>
                 Previous
               </span>
-              <span className="mt-2 block font-semibold text-neutral-100 transition-colors group-hover:text-white">
+              <span className="mt-2 block font-semibold text-[var(--foreground)] transition-colors">
                 {truncate(prev.title)}
               </span>
             </Link>
           ) : (
             <div className="select-none p-5 opacity-30">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-600">
+              <span
+                className="text-[10px] font-bold uppercase tracking-widest"
+                style={{ color: colors.mutedText }}
+              >
                 First Chapter
               </span>
-              <span className="mt-2 block font-semibold text-neutral-700">
+              <span
+                className="mt-2 block font-semibold"
+                style={{ color: colors.mutedText }}
+              >
                 —
               </span>
             </div>
@@ -154,15 +195,15 @@ const SeriesNavigation = ({ meta }: SeriesNavigationProps) => {
         </div>
 
         {/* Next */}
-        <div className="bg-neutral-950">
+        <div style={{ backgroundColor: colors.background }}>
           {loading ? (
             <SkeletonNav align="right" />
           ) : next ? (
             <Link
               href={`/blog/${next.filename}`}
-              className="group block p-5 text-right transition-colors hover:bg-neutral-900"
+              className={`group block p-5 text-right transition-colors ${SURFACE_HOVER}`}
             >
-              <span className="flex items-center justify-end gap-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500 transition-colors group-hover:text-teal-400">
+              <span className="flex items-center justify-end gap-2 text-[10px] font-bold uppercase tracking-widest text-[var(--muted-text)] transition-colors group-hover:text-[var(--primary)]">
                 Next
                 <svg
                   className="h-3 w-3"
@@ -178,16 +219,22 @@ const SeriesNavigation = ({ meta }: SeriesNavigationProps) => {
                   />
                 </svg>
               </span>
-              <span className="mt-2 block font-semibold text-neutral-100 transition-colors group-hover:text-white">
+              <span className="mt-2 block font-semibold text-[var(--foreground)] transition-colors">
                 {truncate(next.title)}
               </span>
             </Link>
           ) : (
             <div className="select-none p-5 text-right opacity-30">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-600">
+              <span
+                className="text-[10px] font-bold uppercase tracking-widest"
+                style={{ color: colors.mutedText }}
+              >
                 Series Finale
               </span>
-              <span className="mt-2 block font-semibold text-neutral-700">
+              <span
+                className="mt-2 block font-semibold"
+                style={{ color: colors.mutedText }}
+              >
                 —
               </span>
             </div>
@@ -201,8 +248,8 @@ const SeriesNavigation = ({ meta }: SeriesNavigationProps) => {
           onClick={() => setOpen((v) => !v)}
           className={`flex w-full items-center justify-center gap-3 rounded-lg border py-3 text-[11px] font-bold uppercase tracking-widest transition-all ${
             open
-              ? "border-teal-500 bg-teal-500/5 text-teal-400"
-              : "border-neutral-800 bg-neutral-900 text-neutral-400 hover:border-neutral-700 hover:text-white"
+              ? "border-[color:var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)] text-primary-400"
+              : `${SURFACE_BORDER} bg-background text-[var(--muted-text)] hover:border-[color:color-mix(in_srgb,var(--card)_85%,var(--foreground))] hover:text-[var(--foreground)]`
           }`}
         >
           {open ? "Hide All Parts" : "Browse All Parts"}
@@ -224,11 +271,20 @@ const SeriesNavigation = ({ meta }: SeriesNavigationProps) => {
         </button>
 
         {open && (
-          <div className="mt-2 divide-y divide-neutral-900 overflow-hidden rounded-lg border border-neutral-800 bg-neutral-950">
+          <div
+            className={`mt-2 divide-y divide-[color:color-mix(in_srgb,var(--card)_60%,var(--muted-text))] overflow-hidden rounded-lg border ${SURFACE_BORDER}`}
+            style={{ backgroundColor: colors.background }}
+          >
             {loading ? (
               <div className="flex items-center justify-center p-8">
-                <div className="h-1 w-24 overflow-hidden rounded-full bg-neutral-800">
-                  <div className="h-full w-1/3 animate-pulse bg-teal-500" />
+                <div
+                  className="h-1 w-24 overflow-hidden rounded-full"
+                  style={{ backgroundColor: colors.card }}
+                >
+                  <div
+                    className="h-full w-1/3 animate-pulse"
+                    style={{ backgroundColor: colors.primary }}
+                  />
                 </div>
               </div>
             ) : (
@@ -241,13 +297,13 @@ const SeriesNavigation = ({ meta }: SeriesNavigationProps) => {
                     href={`/blog/${post.filename}`}
                     className={`flex items-center gap-4 px-5 py-4 text-sm transition-all ${
                       isCurrent
-                        ? "pointer-events-none bg-teal-500 text-black"
-                        : "text-neutral-400 hover:bg-neutral-900 hover:text-white"
+                        ? "pointer-events-none bg-primary-500 text-[var(--background)]"
+                        : `text-[var(--muted-text)] ${SURFACE_HOVER} hover:text-[var(--foreground)]`
                     }`}
                   >
                     <span
                       className={`text-xs font-black tabular-nums ${
-                        isCurrent ? "text-black/60" : "text-teal-500"
+                        isCurrent ? "text-black/60" : "text-primary-500"
                       }`}
                     >
                       {String(post.series.part).padStart(2, "0")}

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import React, { useState } from "react";
+import { useTheme } from "@/providers/ThemeContext";
 
 // API response type
 interface ApiResponse {
@@ -9,6 +10,7 @@ interface ApiResponse {
 }
 
 export const SubscribeCard: React.FC = () => {
+  const { colors } = useTheme();
   const [email, setEmail] = useState<string>("");
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
@@ -50,7 +52,11 @@ export const SubscribeCard: React.FC = () => {
         scale: 1.03,
         boxShadow: "0 15px 40px rgba(0, 171, 228, 0.35)",
       }}
-      className="bg-zinc-900 border border-zinc-700 p-8 md:p-12 rounded-2xl flex flex-col items-center gap-6 max-w-md w-full mx-4"
+      className="border p-8 md:p-12 rounded-2xl flex flex-col items-center gap-6 max-w-md w-full mx-4"
+      style={{
+        backgroundColor: colors.background,
+        borderColor: "color-mix(in srgb, var(--card) 60%, var(--muted-text))",
+      }}
     >
       <h2 className="text-3xl md:text-4xl font-extrabold text-foreground text-center">
         Never Miss a Post
@@ -62,7 +68,11 @@ export const SubscribeCard: React.FC = () => {
         type="email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-        className="w-full p-3 rounded-lg bg-zinc-800 text-foreground placeholder-muted border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-all duration-200"
+        className="w-full p-3 rounded-lg text-foreground placeholder-muted border focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-[var(--primary)] transition-all duration-200"
+        style={{
+          backgroundColor: colors.card,
+          borderColor: "color-mix(in srgb, var(--card) 60%, var(--muted-text))",
+        }}
         placeholder="you@example.com"
         disabled={status === "loading"}
       />
@@ -70,7 +80,8 @@ export const SubscribeCard: React.FC = () => {
         onClick={handleSubmit}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
-        className="w-full py-3 bg-gradient-to-r from-primary-400 via-primary-300 to-primary-600 text-zinc-900 font-semibold rounded-xl shadow-md hover:shadow-lg transition-all duration-300"
+        className="w-full py-3 bg-gradient-to-r from-primary-400 via-primary-300 to-primary-600 font-semibold rounded-xl shadow-md hover:shadow-lg transition-all duration-300"
+        style={{ color: colors.background }}
         disabled={status === "loading"}
       >
         {status === "loading" ? "Subscribing..." : "Subscribe"}

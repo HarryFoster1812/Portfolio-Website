@@ -1,3 +1,6 @@
+"use client";
+
+import { useTheme } from "@/providers/ThemeContext";
 import SubscribeCard from "./subscribeCard";
 
 interface SubscribeSectionProps {
@@ -7,16 +10,18 @@ interface SubscribeSectionProps {
 export const SubscribeSection: React.FC<SubscribeSectionProps> = ({
   variant,
 }) => {
+  const { colors } = useTheme();
+
   let heading = "";
   let description = "";
-  let bgClasses = "";
+  let surfaceBg = false;
 
   switch (variant) {
     case "home":
       heading = "Dive Into the Blog & Stay Ahead";
       description =
         "Explore in-depth tutorials, experiments, and insights. Subscribe to never miss the latest updates!";
-      bgClasses = "bg-zinc-900";
+      surfaceBg = true;
       break;
     case "blog":
       heading = "Enjoyed This Post?";
@@ -27,21 +32,35 @@ export const SubscribeSection: React.FC<SubscribeSectionProps> = ({
       heading = "Keep Your Learning Flowing";
       description =
         "Receive alerts for newly published posts, tutorials, and experiments. Stay ahead without checking manually.";
-      bgClasses = "bg-zinc-900";
+      surfaceBg = true;
       break;
   }
 
   return (
     <section
-      className={`relative flex items-center justify-center py-20 flex-col ${bgClasses}`}
-      style={{ height: "calc(100vh - 5rem)" }}
+      className="relative flex items-center justify-center py-20 flex-col"
+      style={{
+        height: "calc(100vh - 5rem)",
+        ...(surfaceBg ? { backgroundColor: colors.background } : {}),
+      }}
     >
-      <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[120%] bg-white/5 rounded-full blur-3xl pointer-events-none"></div>
+      <div
+        className="absolute top-[-10%] left-[-10%] w-[60%] h-[120%] rounded-full blur-3xl pointer-events-none"
+        style={{
+          backgroundColor:
+            "color-mix(in srgb, var(--foreground) 5%, transparent)",
+        }}
+      ></div>
 
-      <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">
+      <h2
+        className="text-3xl md:text-4xl font-extrabold mb-4"
+        style={{ color: colors.foreground }}
+      >
         {heading}
       </h2>
-      <p className="text-zinc-300 mb-8">{description}</p>
+      <p className="mb-8" style={{ color: colors.foreground }}>
+        {description}
+      </p>
       <SubscribeCard />
     </section>
   );

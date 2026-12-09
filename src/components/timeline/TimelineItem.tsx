@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
+import { useTheme } from "@/providers/ThemeContext";
 
 interface TimelineItemProps {
   year: string;
@@ -113,33 +114,43 @@ const TimelineContent = ({
   isExpanded,
   onClick,
 }: TimelineContentProps) => {
+  const { colors } = useTheme();
+
   return (
     <button onClick={onClick} className="group w-full text-left">
       <div
         className={`rounded-2xl border p-5 transition-all duration-300 ${
           isExpanded
-            ? "border-cyan-400/30 bg-cyan-400/[0.04] shadow-[0_10px_40px_rgba(34,211,238,0.08)]"
-            : "border-white/10 bg-white/[0.025] hover:border-white/20 hover:bg-white/[0.04]"
+            ? "border-[color:color-mix(in_srgb,var(--primary)_30%,transparent)] bg-[color-mix(in_srgb,var(--primary)_4%,transparent)] shadow-[0_10px_40px_color-mix(in_srgb,var(--primary)_8%,transparent)]"
+            : "border-[color:color-mix(in_srgb,var(--card)_60%,var(--muted-text))] bg-[color-mix(in_srgb,var(--foreground)_2.5%,transparent)] hover:border-[color:color-mix(in_srgb,var(--card)_85%,var(--foreground))] hover:bg-[color-mix(in_srgb,var(--foreground)_4%,transparent)]"
         }`}
       >
         <div className="mb-3 flex items-center justify-between gap-4">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-cyan-400">
+          <span
+            className="text-xs font-bold uppercase tracking-[0.2em]"
+            style={{ color: colors.primary }}
+          >
             {year}
           </span>
 
           <ChevronDown
-            className={`h-4 w-4 shrink-0 text-zinc-500 transition-transform duration-300 ${
-              isExpanded ? "rotate-180 text-cyan-400" : ""
+            className={`h-4 w-4 shrink-0 text-muted transition-transform duration-300 ${
+              isExpanded ? "rotate-180 text-primary-500" : ""
             }`}
           />
         </div>
 
-        <h3 className="text-xl font-bold text-white transition-colors duration-300 group-hover:text-cyan-200">
+        <h3 className="text-xl font-bold text-foreground transition-colors duration-300 group-hover:text-primary-300">
           {title}
         </h3>
 
         {company && (
-          <p className="mt-1 text-sm font-semibold text-cyan-400">{company}</p>
+          <p
+            className="mt-1 text-sm font-semibold"
+            style={{ color: colors.primary }}
+          >
+            {company}
+          </p>
         )}
 
         <div
@@ -148,7 +159,14 @@ const TimelineContent = ({
           }`}
         >
           <div className="overflow-hidden">
-            <p className="border-t border-white/10 pt-4 text-sm leading-7 text-zinc-400">
+            <p
+              className="border-t pt-4 text-sm leading-7"
+              style={{
+                borderColor:
+                  "color-mix(in srgb, var(--card) 60%, var(--muted-text))",
+                color: colors.mutedText,
+              }}
+            >
               {description}
             </p>
           </div>

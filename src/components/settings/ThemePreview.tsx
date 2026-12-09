@@ -1,13 +1,5 @@
 import React from "react";
-
-interface ThemeColors {
-  background: string;
-  primary: string;
-  secondary: string;
-  text: string;
-  mutedText: string;
-  card: string;
-}
+import type { ThemeColors } from "@/providers/ThemeContext";
 
 interface ThemePreviewProps {
   colors: ThemeColors;
@@ -16,7 +8,10 @@ interface ThemePreviewProps {
 export const ThemePreview: React.FC<ThemePreviewProps> = ({ colors }) => {
   return (
     <div className="mt-6">
-      <h3 className="mb-2 text-sm font-medium" style={{ color: colors.text }}>
+      <h3
+        className="mb-2 text-sm font-medium"
+        style={{ color: colors.foreground }}
+      >
         Preview
       </h3>
 
@@ -24,7 +19,7 @@ export const ThemePreview: React.FC<ThemePreviewProps> = ({ colors }) => {
         className="overflow-hidden rounded-xl border"
         style={{
           backgroundColor: colors.background,
-          color: colors.text,
+          color: colors.foreground,
           borderColor: colors.secondary,
         }}
       >
@@ -33,7 +28,7 @@ export const ThemePreview: React.FC<ThemePreviewProps> = ({ colors }) => {
           className="flex items-center justify-between px-4 py-3"
           style={{
             backgroundColor: colors.primary,
-            color: colors.text,
+            color: colors.foreground,
           }}
         >
           <div className="font-semibold">My App</div>
@@ -50,7 +45,7 @@ export const ThemePreview: React.FC<ThemePreviewProps> = ({ colors }) => {
           <div>
             <h4
               className="text-lg font-semibold"
-              style={{ color: colors.text }}
+              style={{ color: colors.foreground }}
             >
               Welcome back
             </h4>
@@ -69,7 +64,7 @@ export const ThemePreview: React.FC<ThemePreviewProps> = ({ colors }) => {
             }}
           >
             <div className="mb-2 flex items-center justify-between">
-              <div className="font-medium" style={{ color: colors.text }}>
+              <div className="font-medium" style={{ color: colors.foreground }}>
                 Example Card
               </div>
 
@@ -77,7 +72,7 @@ export const ThemePreview: React.FC<ThemePreviewProps> = ({ colors }) => {
                 className="rounded-full px-2 py-1 text-xs"
                 style={{
                   backgroundColor: colors.secondary,
-                  color: colors.text,
+                  color: colors.foreground,
                 }}
               >
                 Active
@@ -95,7 +90,7 @@ export const ThemePreview: React.FC<ThemePreviewProps> = ({ colors }) => {
                 className="rounded-md px-3 py-2 text-sm font-medium"
                 style={{
                   backgroundColor: colors.primary,
-                  color: colors.text,
+                  color: colors.foreground,
                 }}
               >
                 Primary Button
@@ -106,7 +101,7 @@ export const ThemePreview: React.FC<ThemePreviewProps> = ({ colors }) => {
                 className="rounded-md px-3 py-2 text-sm font-medium"
                 style={{
                   backgroundColor: colors.secondary,
-                  color: colors.text,
+                  color: colors.foreground,
                 }}
               >
                 Secondary
@@ -116,7 +111,7 @@ export const ThemePreview: React.FC<ThemePreviewProps> = ({ colors }) => {
 
           {/* Text examples */}
           <div>
-            <p className="text-sm" style={{ color: colors.text }}>
+            <p className="text-sm" style={{ color: colors.foreground }}>
               Normal text using your text colour.
             </p>
 

@@ -1,7 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ChromePicker, ColorResult } from "react-color";
 import { ThemePreview } from "./ThemePreview";
-import { useTheme, themePresets } from "@/providers/ThemeContext";
+import {
+  useTheme,
+  themePresets,
+  type ThemeColors,
+} from "@/providers/ThemeContext";
 
 interface SettingsModalProps {
   onClose: () => void;
@@ -117,11 +121,17 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
         onMouseDown={(event) => event.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
+        <div
+          className="relative flex items-center justify-between border-b px-6 py-4"
+          style={{
+            borderColor:
+              "color-mix(in srgb, var(--card) 60%, var(--muted-text))",
+          }}
+        >
           <div>
             <h2
               id="theme-settings-title"
-              className="text-lg font-semibold text-gray-900"
+              className="text-lg font-semibold text-foreground"
             >
               Theme Settings
             </h2>
@@ -134,7 +144,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-gray-400 transition hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-300"
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-muted transition hover:bg-[color-mix(in_srgb,var(--card)_85%,var(--foreground))] hover:text-foreground focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
             aria-label="Close settings"
           >
             <svg
@@ -159,7 +169,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
             {/* Theme preset */}
             <section>
               <div className="mb-3">
-                <h3 className="text-sm font-semibold text-gray-900">Theme</h3>
+                <h3 className="text-sm font-semibold text-foreground">Theme</h3>
 
                 <p className="text-xs text-muted">
                   Start with a preset or customise the colours below.
@@ -169,7 +179,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
               <select
                 value={selectedPreset}
                 onChange={handlePresetChange}
-                className="w-full rounded-xl border border-gray-200 bg-background px-4 py-3 text-sm text-foreground shadow-sm outline-none transition focus:border-gray-400 focus:ring-2 focus:ring-gray-200"
+                className="w-full rounded-xl border border-[color-mix(in_srgb,var(--card)_60%,var(--muted-text))] bg-background px-4 py-3 text-sm text-foreground shadow-sm outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]"
               >
                 <option value="Custom">Custom</option>
 
@@ -184,7 +194,9 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
             {/* Colours */}
             <section>
               <div className="mb-3">
-                <h3 className="text-sm font-semibold text-gray-900">Colours</h3>
+                <h3 className="text-sm font-semibold text-foreground">
+                  Colours
+                </h3>
 
                 <p className="text-xs text-muted">
                   Click a colour swatch to edit it.
@@ -208,7 +220,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
                         <button
                           type="button"
                           onClick={() => setActiveColor(isActive ? null : key)}
-                          className="relative h-10 w-10 rounded-lg border border-black/10 shadow-sm transition hover:scale-105 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-gray-300"
+                          className="relative h-10 w-10 rounded-lg border border-black/10 shadow-sm transition hover:scale-105 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
                           style={{
                             backgroundColor: colors[key],
                           }}
@@ -227,9 +239,21 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
                             }}
                           >
                             {/* Arrow */}
-                            <div className="absolute -bottom-2 left-4 h-4 w-4 rotate-45 border-b border-r border-gray-200 bg-white" />
+                            <div
+                              className="absolute -bottom-2 left-4 h-4 w-4 rotate-45 border-b border-r bg-card"
+                              style={{
+                                borderColor:
+                                  "color-mix(in srgb, var(--card) 60%, var(--muted-text))",
+                              }}
+                            />
 
-                            <div className="relative rounded-xl border border-gray-200 bg-white p-2 shadow-2xl">
+                            <div
+                              className="relative rounded-xl border bg-card p-2 shadow-2xl"
+                              style={{
+                                borderColor:
+                                  "color-mix(in srgb, var(--card) 60%, var(--muted-text))",
+                              }}
+                            >
                               <ChromePicker
                                 color={colors[key]}
                                 onChange={(color) =>
@@ -244,11 +268,14 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
 
                       {/* Label */}
                       <div className="min-w-0 flex-1">
-                        <div className="text-sm font-medium text-gray-900">
+                        <div className="text-sm font-medium text-foreground">
                           {label}
                         </div>
 
-                        <div className="truncate text-xs text-gray-500">
+                        <div
+                          className="truncate text-xs"
+                          style={{ color: colors.mutedText }}
+                        >
                           {description}
                         </div>
                       </div>
@@ -263,7 +290,7 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
 
                           setActiveColor(isActive ? null : key);
                         }}
-                        className="rounded-md px-2 py-1 font-mono text-xs uppercase text-gray-500 transition hover:bg-gray-100 hover:text-gray-900"
+                        className="rounded-md px-2 py-1 font-mono text-xs uppercase text-muted transition hover:bg-[color-mix(in_srgb,var(--card)_85%,var(--foreground))] hover:text-[var(--foreground)]"
                       >
                         {colors[key]}
                       </button>
@@ -276,9 +303,11 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
             {/* Preview */}
             <section>
               <div className="mb-3">
-                <h3 className="text-sm font-semibold text-gray-900">Preview</h3>
+                <h3 className="text-sm font-semibold text-foreground">
+                  Preview
+                </h3>
 
-                <p className="text-xs text-gray-500">
+                <p className="text-xs" style={{ color: colors.mutedText }}>
                   See how your theme looks throughout the application.
                 </p>
               </div>
@@ -289,15 +318,22 @@ const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between border-t border-gray-200 bg-gray-50 px-6 py-4">
-          <p className="text-xs text-gray-500">
+        <div
+          className="flex items-center justify-between border-t bg-card px-6 py-4"
+          style={{
+            borderColor:
+              "color-mix(in srgb, var(--card) 60%, var(--muted-text))",
+          }}
+        >
+          <p className="text-xs" style={{ color: colors.mutedText }}>
             Changes are applied instantly.
           </p>
 
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2"
+            className="rounded-lg bg-[var(--background)] px-4 py-2 text-sm font-medium transition hover:bg-[color-mix(in_srgb,var(--background)_85%,var(--foreground))] focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:ring-offset-2"
+            style={{ color: colors.foreground }}
           >
             Done
           </button>

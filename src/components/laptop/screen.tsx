@@ -1,8 +1,12 @@
+import { useTheme } from "@/providers/ThemeContext";
+
 const ScreenContent = (size: number[]) => {
+  const { colors } = useTheme();
   return (
     <div
-      className="bg-slate-900 inline-block min-h-full min-w-full overflow-hidden"
+      className="inline-block min-h-full min-w-full overflow-hidden"
       style={{
+        backgroundColor: colors.background,
         overscrollBehaviorY: "none",
         opacity: 1,
         overflowY: "auto",
