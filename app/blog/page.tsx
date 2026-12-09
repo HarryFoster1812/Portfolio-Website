@@ -26,11 +26,11 @@ export default function Blog() {
             style={{ fontFamily: "Inter, sans-serif" }}
           >
             The Cache Hit: Engineering{" "}
-            <span className="text-transparent bg-gradient-to-r from-teal-300 via-teal-500 to-teal-600 bg-clip-text sm:inline">
+            <span className="text-transparent bg-gradient-to-r from-primary-300 via-primary-500 to-primary-700 bg-clip-text sm:inline">
               Deep Dives
             </span>
           </h1>
-          <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-muted max-w-2xl mx-auto">
             Exploring how complex systems work, from fundamental principles to
             real-world applications. A public log of my technical journey.
           </p>
@@ -42,12 +42,12 @@ export default function Blog() {
         <FeaturedPostSection />
 
         {/* Separator */}
-        <div className="border-t border-zinc-700 mx-4 md:mx-0"></div>
+        <div className="border-t border-[color:color-mix(in_srgb,var(--card)_60%,var(--muted-text))] mx-4 md:mx-0"></div>
 
         {/* All Posts Section with Search, Filter, and Pagination */}
         <AllPostsSection />
 
-        <div className="border-t border-zinc-700 mx-4 md:mx-0"></div>
+        <div className="border-t border-[color:color-mix(in_srgb,var(--card)_60%,var(--muted-text))] mx-4 md:mx-0"></div>
 
         <SubscribeSection variant="blogList" />
       </div>

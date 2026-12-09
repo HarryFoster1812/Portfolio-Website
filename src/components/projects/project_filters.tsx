@@ -2,6 +2,7 @@
 
 import { Dispatch, SetStateAction } from "react";
 import type { Repo } from "@/lib/repos";
+import { useTheme } from "@/providers/ThemeContext";
 
 interface FiltersProps {
   search: string;
@@ -18,6 +19,11 @@ interface FiltersProps {
   availableTopics: string[];
 }
 
+const fieldBorder =
+  "border-[color:color-mix(in_srgb,var(--card)_60%,var(--muted-text))]";
+const fieldFocus =
+  "px-4 py-2 rounded-md border focus:outline-none focus:ring-2 focus:ring-[var(--primary)]";
+
 export default function Filters({
   search,
   setSearch,
@@ -32,6 +38,12 @@ export default function Filters({
   availableLanguages,
   availableTopics,
 }: FiltersProps) {
+  const { colors } = useTheme();
+  const fieldStyle = {
+    backgroundColor: colors.card,
+    color: colors.foreground,
+  };
+
   return (
     <div className="flex flex-wrap justify-center gap-4 mb-6">
       <input
@@ -39,13 +51,15 @@ export default function Filters({
         placeholder="Search projects..."
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        className="bg-zinc-800 text-white px-4 py-2 rounded-md border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className={`${fieldFocus} ${fieldBorder}`}
+        style={fieldStyle}
       />
 
       <select
         value={language}
         onChange={(e) => setLanguage(e.target.value)}
-        className="bg-zinc-800 text-white px-4 py-2 rounded-md border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className={`${fieldFocus} ${fieldBorder}`}
+        style={fieldStyle}
       >
         <option value="">All Languages</option>
         {availableLanguages.map((lang) => (
@@ -58,7 +72,8 @@ export default function Filters({
       <select
         value={tag}
         onChange={(e) => setTag(e.target.value)}
-        className="bg-zinc-800 text-white px-4 py-2 rounded-md border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className={`${fieldFocus} ${fieldBorder}`}
+        style={fieldStyle}
       >
         <option value="">All Topics</option>
         {availableTopics.map((t) => (
@@ -71,7 +86,8 @@ export default function Filters({
       <select
         value={sortBy}
         onChange={(e) => setSortBy(e.target.value as keyof Repo)}
-        className="bg-zinc-800 text-white px-4 py-2 rounded-md border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className={`${fieldFocus} ${fieldBorder}`}
+        style={fieldStyle}
       >
         <option value="name">Name</option>
         <option value="createdAt">Created Date</option>
@@ -82,7 +98,8 @@ export default function Filters({
       <select
         value={order}
         onChange={(e) => setOrder(e.target.value as "asc" | "desc")}
-        className="bg-zinc-800 text-white px-4 py-2 rounded-md border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className={`${fieldFocus} ${fieldBorder}`}
+        style={fieldStyle}
       >
         <option value="desc">Descending</option>
         <option value="asc">Ascending</option>

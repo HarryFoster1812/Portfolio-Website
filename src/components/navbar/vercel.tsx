@@ -9,7 +9,7 @@ const Vercel = (props: SVGProps<SVGSVGElement>) => (
     preserveAspectRatio="xMidYMid"
     {...props}
   >
-    <path fill="#fff" d="m128 0 128 221.705H0z" />
+    <path fill="currentColor" d="m128 0 128 221.705H0z" />
   </svg>
 );
 export default Vercel;

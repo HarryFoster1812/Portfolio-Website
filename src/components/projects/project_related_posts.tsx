@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useTheme } from "@/providers/ThemeContext";
 
 interface ProjectPost {
   filename: string;
@@ -19,6 +20,7 @@ export default function ProjectRelatedPosts({
 }) {
   const [posts, setPosts] = useState<ProjectPost[] | null>(null);
   const [loading, setLoading] = useState(true);
+  const { colors } = useTheme();
 
   useEffect(() => {
     const fetchPosts = async () => {
@@ -49,9 +51,18 @@ export default function ProjectRelatedPosts({
   if (loading) {
     return (
       <section className="mt-20 animate-pulse space-y-4">
-        <div className="h-4 w-48 rounded bg-zinc-800" />
-        <div className="h-20 rounded bg-zinc-800" />
-        <div className="h-20 rounded bg-zinc-800" />
+        <div
+          className="h-4 w-48 rounded"
+          style={{ backgroundColor: colors.card }}
+        />
+        <div
+          className="h-20 rounded"
+          style={{ backgroundColor: colors.card }}
+        />
+        <div
+          className="h-20 rounded"
+          style={{ backgroundColor: colors.card }}
+        />
       </section>
     );
   }
@@ -61,11 +72,16 @@ export default function ProjectRelatedPosts({
     if (!showEmptyState) return null;
 
     return (
-      <section className="mt-20 border-t border-zinc-800 pt-10">
-        <h2 className="mb-2 text-xl font-semibold text-zinc-100">
+      <section
+        className="mt-20 border-t pt-10"
+        style={{
+          borderColor: "color-mix(in srgb, var(--card) 60%, var(--muted-text))",
+        }}
+      >
+        <h2 className="mb-2 text-xl font-semibold text-foreground">
           Related Blog Posts
         </h2>
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-muted">
           No blog posts have been written about this project yet.
         </p>
       </section>
@@ -74,8 +90,13 @@ export default function ProjectRelatedPosts({
 
   /* ---------- Posts ---------- */
   return (
-    <section className="mt-20 border-t border-zinc-800 pt-10">
-      <h2 className="mb-6 text-2xl font-bold text-zinc-100">
+    <section
+      className="mt-20 border-t pt-10"
+      style={{
+        borderColor: "color-mix(in srgb, var(--card) 60%, var(--muted-text))",
+      }}
+    >
+      <h2 className="mb-6 text-2xl font-bold text-foreground">
         Related Blog Posts
       </h2>
 
@@ -84,19 +105,19 @@ export default function ProjectRelatedPosts({
           <Link
             key={post.filename}
             href={`/blog/${post.filename}`}
-            className="group block rounded-lg border border-zinc-800 bg-zinc-900 p-5 transition hover:border-teal-500/50 hover:bg-zinc-900/70"
+            className="group block rounded-lg border border-[color:color-mix(in_srgb,var(--card)_60%,var(--muted-text))] bg-card p-5 transition hover:border-primary-600/50 hover:bg-[color-mix(in_srgb,var(--card)_85%,var(--foreground))]"
           >
             <div className="flex items-center justify-between gap-4">
-              <h3 className="text-lg font-semibold text-zinc-100 group-hover:text-teal-400 transition-colors">
+              <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
                 {post.title}
               </h3>
-              <span className="text-xs text-zinc-500 tabular-nums">
+              <span className="text-xs text-muted tabular-nums">
                 {new Date(post.date).toLocaleDateString()}
               </span>
             </div>
 
             {post.description && (
-              <p className="mt-2 text-sm text-zinc-400">{post.description}</p>
+              <p className="mt-2 text-sm text-muted">{post.description}</p>
             )}
           </Link>
         ))}

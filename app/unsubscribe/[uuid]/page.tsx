@@ -104,7 +104,7 @@ export default function UnsubscribePage({
           {/* Desperation Meter */}
           <div className="text-center">
             <h3 className="text-2xl font-semibold mb-2">Desperation:</h3>
-            <div className="w-64 bg-gray-700 rounded-full h-2">
+            <div className="w-64 bg-[color-mix(in_srgb,var(--card)_85%,var(--foreground))] rounded-full h-2">
               <div
                 className="h-2 bg-red-500 rounded-full transition-all duration-300"
                 style={{ width: `${desperationPercent}%` }}
@@ -121,7 +121,7 @@ export default function UnsubscribePage({
           >
             <button
               onClick={nextStage}
-              className="bg-gray-700 text-white px-10 py-5 text-xl rounded-2xl border border-gray-600 hover:bg-gray-600 transition-colors duration-300 font-semibold focus:outline-none focus:ring-4 focus:ring-red-500"
+              className="bg-[color-mix(in_srgb,var(--card)_85%,var(--foreground))] text-foreground px-10 py-5 text-xl rounded-2xl border border-[color:color-mix(in_srgb,var(--card)_60%,var(--muted-text))] hover:bg-[color-mix(in_srgb,var(--card)_70%,var(--foreground))] transition-colors duration-300 font-semibold focus:outline-none focus:ring-4 focus:ring-red-500"
             >
               {stages[stage]}
             </button>

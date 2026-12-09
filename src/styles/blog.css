@@ -1,3 +1,5 @@
+@reference "../../app/globals.css";
+
 /* ============================= */
 /* Wrapper for Regular Blog Mode */
 /* ============================= */
@@ -109,7 +111,7 @@
 }
 
 .blog-content pre code {
-  @apply block pl-5 bg-[#2A2A2A] !important;
+  @apply block pl-5 bg-[#2A2A2A]!;
 }
 
 /* Optional: code language label */

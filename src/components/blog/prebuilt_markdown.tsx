@@ -4,6 +4,7 @@ import { memo, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { BlogPostMeta } from "@/lib/blog";
+import { useTheme } from "@/providers/ThemeContext";
 
 import "katex/dist/katex.min.css";
 import "highlight.js/styles/atom-one-dark.css";
@@ -29,6 +30,7 @@ const PrebuiltMarkdownRenderer = ({
   meta,
   mode = "regular",
 }: PrebuiltMarkdownProps) => {
+  const { colors } = useTheme();
   const containerRef = useRef<HTMLDivElement>(null);
 
   /* ---------- Code copy buttons ---------- */
@@ -42,7 +44,7 @@ const PrebuiltMarkdownRenderer = ({
       const btn = document.createElement("button");
       btn.textContent = "Copy";
       btn.className =
-        "absolute top-2 right-2 p-2 bg-zinc-700 text-white rounded-md text-sm hover:bg-zinc-500 transition-colors";
+        "absolute top-2 right-2 p-2 bg-[var(--card)] text-[var(--foreground)] rounded-md text-sm hover:bg-[color-mix(in_srgb,var(--card)_85%,var(--foreground))] transition-colors";
 
       btn.onclick = async () => {
         await navigator.clipboard.writeText(pre.innerText);
@@ -61,12 +63,26 @@ const PrebuiltMarkdownRenderer = ({
       transition={{ duration: 0.5 }}
       className={WRAPPER_CLASS[mode]}
     >
-      <header className="meta-section mb-12 space-y-6 border-b border-neutral-800 pb-8">
+      <header
+        className="meta-section mb-12 space-y-6 border-b pb-8"
+        style={{
+          borderColor: "color-mix(in srgb, var(--card) 60%, var(--muted-text))",
+        }}
+      >
         {/* Series / Project Row */}
         {(meta.series || meta.project) && (
           <div className="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-widest">
             {meta.series && (
-              <span className="rounded-full border border-teal-500/40 bg-teal-500/10 px-3 py-1 text-teal-400">
+              <span
+                className="rounded-full border px-3 py-1"
+                style={{
+                  borderColor:
+                    "color-mix(in srgb, var(--primary) 40%, transparent)",
+                  backgroundColor:
+                    "color-mix(in srgb, var(--primary) 10%, transparent)",
+                  color: colors.primary,
+                }}
+              >
                 {meta.series.name} · Part {meta.series.part}
               </span>
             )}
@@ -74,7 +90,14 @@ const PrebuiltMarkdownRenderer = ({
             {meta.project && (
               <Link
                 href={`/projects/${meta.project.slug}`}
-                className="rounded-full border border-indigo-500/40 bg-indigo-500/10 px-3 py-1 text-indigo-400 hover:bg-indigo-500/20 transition-colors"
+                className="rounded-full border px-3 py-1 hover:bg-[color-mix(in_srgb,var(--secondary)_20%,transparent)] transition-colors"
+                style={{
+                  borderColor:
+                    "color-mix(in srgb, var(--secondary) 40%, transparent)",
+                  backgroundColor:
+                    "color-mix(in srgb, var(--secondary) 10%, transparent)",
+                  color: colors.secondary,
+                }}
               >
                 Project · {meta.project.name}
               </Link>
@@ -84,20 +107,26 @@ const PrebuiltMarkdownRenderer = ({
 
         {/* Title */}
         {meta.title && (
-          <h1 className="text-4xl font-extrabold tracking-tight text-white">
+          <h1
+            className="text-4xl font-extrabold tracking-tight"
+            style={{ color: colors.foreground }}
+          >
             {meta.title}
           </h1>
         )}
 
         {/* Description */}
         {meta.description && (
-          <p className="max-w-3xl text-lg text-neutral-400">
+          <p className="max-w-3xl text-lg" style={{ color: colors.mutedText }}>
             {meta.description}
           </p>
         )}
 
         {/* Meta row */}
-        <div className="flex flex-wrap items-center gap-6 text-sm text-neutral-500">
+        <div
+          className="flex flex-wrap items-center gap-6 text-sm"
+          style={{ color: colors.mutedText }}
+        >
           {meta.date && (
             <span>
               Published{" "}
@@ -122,7 +151,11 @@ const PrebuiltMarkdownRenderer = ({
             {meta.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-md bg-neutral-800 px-2.5 py-1 text-xs font-semibold text-neutral-300"
+                className="rounded-md px-2.5 py-1 text-xs font-semibold"
+                style={{
+                  backgroundColor: colors.card,
+                  color: colors.foreground,
+                }}
               >
                 #{tag}
               </span>

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { TimelineItem } from "./TimelineItem";
 import { BinaryDigit } from "./BinaryDigit";
+import { useTheme } from "@/providers/ThemeContext";
 
 const timelineData = [
   {
@@ -84,6 +85,7 @@ function textToBinary(str: string) {
 export const TimelineSection = () => {
   const [binaryCount, setBinaryCount] = useState(20);
   const [expandedIndex, setExpandedIndex] = useState<number[]>([0]);
+  const { colors } = useTheme();
 
   const containerRef = useRef<HTMLDivElement>(null);
   const binaryRef = useRef<HTMLDivElement>(null);
@@ -128,20 +130,26 @@ export const TimelineSection = () => {
   return (
     <section className="relative min-h-screen overflow-hidden px-6 py-24">
       {/* Background glow */}
-      <div className="pointer-events-none absolute left-1/2 top-1/3 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-cyan-500/5 blur-[120px]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/3 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-[color-mix(in_srgb,var(--primary)_5%,transparent)] blur-[120px]" />
 
       <div className="relative mx-auto max-w-6xl">
         {/* Heading */}
         <div className="mb-20 text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.35em] text-cyan-400">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.35em] text-primary-500">
             The journey so far
           </p>
 
-          <h2 className="text-5xl font-extrabold text-white md:text-6xl">
+          <h2
+            className="text-5xl font-extrabold md:text-6xl"
+            style={{ color: colors.foreground }}
+          >
             My Story
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-zinc-400">
+          <p
+            className="mx-auto mt-5 max-w-2xl text-lg leading-8"
+            style={{ color: colors.mutedText }}
+          >
             From building games in Kodu to working as a Software Engineer,
             here&apos;s how I got here.
           </p>
