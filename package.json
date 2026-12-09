@@ -32,7 +32,7 @@
     "highlight.js": "^11.11.1",
     "lenis": "^1.2.3",
     "lucide-react": "^1.45.0",
-    "mailtrap": "^4.2.0",
+    "mailtrap": "4.5.1",
     "mermaid": "^11.6.0",
     "mongoose": "^8.16.3",
     "motion": "^12.4.7",
